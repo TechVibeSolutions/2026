@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මගේ ආදරණීයයාට අවුරුදු සුබපැතුමක්</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --romance-red: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --gold: #ffb703;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #590d22; /* තද රතු පසුබිමක් */
+            background: linear-gradient(135deg, #590d22 0%, #ff4d6d 100%);
+            color: white;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 40px;
+            width: 85%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin: 10px 0;
+            color: var(--gold);
+        }
+
+        .heart {
+            color: #ff0000;
+            font-size: 50px;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        .wish-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .timer-item {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 60px;
+        }
+
+        .timer-item span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .btn-surprise {
+            background: var(--gold);
+            color: #590d22;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .btn-surprise:hover {
+            transform: translateY(-3px);
+            background: #fff;
+        }
+
+        /* අවුරුදු කුරුල්ලා වැනි සැරසිලි */
+        .decoration {
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+    <div class="heart">❤</div>
+    <h1>Happy New Year!</h1>
+    <h2 id="name-display">මගේ ආදරණීය රත්තරන් පැටියට...</h2>
+    
+    <div class="wish-text">
+        "ලබන්නා වූ 2026 සිංහල අවුරුද්ද ඔයාගේ හැම හීනයක්ම සැබෑ වන, 
+        අපේ ආදරය තවත් වැඩි වන ලස්සනම ලස්සන අවුරුද්දක් වෙන්න කියලා මම ප්‍රාර්ථනා කරනවා!"
+    </div>
+
+    <div class="timer-grid">
+        <div class="timer-item"><span id="h">00</span>පැය</div>
+        <div class="timer-item"><span id="m">00</span>මිනි</div>
+        <div class="timer-item"><span id="s">00</span>තත්</div>
+    </div>
+
+    <button class="btn-surprise" onclick="showSurprise()">මගෙන් ඔයාට තෑග්ගක් (Click Me)</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+    // අවුරුදු උදාවට වෙලාව (අද අප්‍රේල් 14 පෙ.ව. 09:32)
+    const target = new Date("April 14, 2026 09:32:00").getTime();
+
+    function updateTime() {
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("h").innerHTML = h > 0 ? h : "00";
+        document.getElementById("m").innerHTML = m > 0 ? m : "00";
+        document.getElementById("s").innerHTML = s > 0 ? s : "00";
+    }
+    setInterval(updateTime, 1000);
+
+    function showSurprise() {
+        // රෝස පෙති සහ හදවත් වැස්සක් (Custom Confetti)
+        var count = 200;
+        var defaults = { origin: { y: 0.7 } };
+
+        function fire(particleRatio, opts) {
+          confetti(Object.assign({}, defaults, opts, {
+            particleCount: Math.floor(count * particleRatio)
+          }));
+        }
+
+        fire(0.25, { spread: 26, startVelocity: 55, colors: ['#ff4d6d', '#ff0000'] });
+        fire(0.2, { spread: 60, colors: ['#ffb703'] });
+        fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+        fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+        
+        alert("ඔයාට ගොඩක් ආදරෙයි මැණික! සුබ අලුත් අවුරුද්දක් වේවා! 😘");
+    }
+</script>
+
+</body>
+</html>
